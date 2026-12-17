@@ -161,7 +161,7 @@ jobs:
                 Card(child: ListTile(title: Text("1. First Angle Projection"), subtitle: Text("Left View दाईं तरफ बनता है।"))),
                 Card(child: ListTile(title: Text("2. Title Block"), subtitle: Text("नीचे दाईं तरफ मटेरियल व टॉलरेंस लिखा होता है।"))),
                 Card(child: ListTile(title: Text("3. Hidden Lines"), subtitle: Text("टूटी हुई लाइन अंदर छिपे सुराख दिखाती है।"))),
-              ]),
+              ]),.
               
           
           
