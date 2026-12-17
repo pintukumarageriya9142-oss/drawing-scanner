@@ -183,7 +183,7 @@ jobs:
                 const Text("QC INSPECTION REPORT", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)), const Divider(),
                 Text("कुल सेव ड्राइंग: ${saved.length}"), const Text("मशीन: CNC Turning / VMC"), const Text("स्टेटस: PASS ✅"),
               ])),
-            );
+                          );
           }
           EOF
           flutter pub get
@@ -192,6 +192,8 @@ jobs:
         with:
           name: app-apk
           path: ai_drawing_scanner/build/app/outputs/flutter-apk/app-debug.apk
+          
+          
           
           
 
