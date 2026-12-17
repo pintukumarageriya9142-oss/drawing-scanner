@@ -1,4 +1,3 @@
-
 name: Build APK
 on:
   workflow_dispatch:
@@ -11,9 +10,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-      - run: unzip -o "ai_drawing_scanner_phase1 (1).zip"
       - run: |
-          cd ai_drawing_scanner
           flutter create . --platforms=android
           cat << 'EOF' > pubspec.yaml
           name: ai_drawing_scanner
@@ -163,35 +160,9 @@ jobs:
               body: ListView(padding: const EdgeInsets.all(14), children: const [
                 Card(child: ListTile(title: Text("1. First Angle Projection"), subtitle: Text("Left View दाईं तरफ बनता है।"))),
                 Card(child: ListTile(title: Text("2. Title Block"), subtitle: Text("नीचे दाईं तरफ मटेरियल व टॉलरेंस लिखा होता है।"))),
-                    ]),
-            );
-          }
-          class Saved extends StatelessWidget {
-            const Saved({super.key});
-            @override
-            Widget build(BuildContext c) => Scaffold(
-              appBar: AppBar(title: const Text("Saved Drawings"), backgroundColor: const Color(0xFF2B547E), foregroundColor: Colors.white),
-              body: ListView.builder(itemCount: saved.length, itemBuilder: (_, i) => ListTile(leading: const Icon(Icons.check_circle), title: Text(saved[i]))),
-            );
-          }
-          class Report extends StatelessWidget {
-            const Report({super.key});
-            @override
-            Widget build(BuildContext c) => Scaffold(
-              appBar: AppBar(title: const Text("Drawing Report"), backgroundColor: const Color(0xFF2B547E), foregroundColor: Colors.white),
-              body: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text("QC INSPECTION REPORT", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)), const Divider(),
-                Text("कुल सेव ड्राइंग: ${saved.length}"), const Text("मशीन: CNC Turning / VMC"), const Text("स्टेटस: PASS ✅"),
-              ])),
-                          );
-          }
-          EOF
-          flutter pub get
-          flutter build apk --debug
-      - uses: actions/upload-artifact@v4
-        with:
-          name: app-apk
-          path: ai_drawing_scanner/build/app/outputs/flutter-apk/app-debug.apk
+                Card(child: ListTile(title: Text("3. Hidden Lines"), subtitle: Text("टूटी हुई लाइन अंदर छिपे सुराख दिखाती है।"))),
+              ]),
+              
           
           
           
